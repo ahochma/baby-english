@@ -14,6 +14,7 @@ struct ParentZoneView: View {
     @Environment(\.requestReview) private var requestReview
     @State private var showPaywall = false
     @State private var showPrivacy = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationView {
@@ -350,6 +351,8 @@ struct ParentZoneView: View {
         card {
             VStack(spacing: 0) {
                 row(L10n.t("Privacy policy", "מדיניות פרטיות"), "hand.raised.fill") { showPrivacy = true }
+                Divider().padding(.vertical, 6)
+                row(L10n.t("Terms of use", "תנאי שימוש"), "doc.text.fill") { openURL(AppInfo.termsURL) }
                 Divider().padding(.vertical, 6)
                 row(L10n.t("Rate Pip English", "דרגו את אנגלית עם פיפ"), "star.fill") { requestReview() }
                 Divider().padding(.vertical, 6)

@@ -233,8 +233,8 @@ struct PaywallView: View {
 // ─────────────────────────────────────────────
 
 enum AppInfo {
-    /// Apple's standard license agreement — fine for a one-time purchase.
-    static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    /// Pip English terms of use (published with the privacy policy on GitHub Pages).
+    static let termsURL = URL(string: "https://ahochma.github.io/baby-english/terms.html")!
     static var version: String {
         let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
